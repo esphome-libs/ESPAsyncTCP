@@ -1281,6 +1281,8 @@ void AsyncServer::begin(){
   }
 
   tcp_setprio(pcb, TCP_PRIO_MIN);
+  // A connection from an earlier listener can still hold the port in TIME_WAIT
+  ip_set_option(pcb, SOF_REUSEADDR);
   IPAddress local_addr;
   local_addr = _addr;
   err = tcp_bind(pcb, local_addr, _port);
